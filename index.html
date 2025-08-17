@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiiza Peter - Developer Portfolio</title>
+
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea, #764ba2, #f7971e, #ffd200);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 50px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      border-radius: 30px;
+      padding: 60px;
+      max-width: 1200px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+      animation: fadeUp 1.5s ease forwards;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Profile Section */
+    .profile-section {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+    .profile-img img {
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      border: 12px solid rgba(255,255,255,0.7);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+      transition: transform 0.5s ease;
+    }
+    .profile-img img:hover { transform: scale(1.1) rotate(3deg); }
+
+    .about {
+      flex: 1;
+      color: #fff;
+      font-size: 2.5rem;
+      line-height: 1.6;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+    }
+
+    /* Live Developer Icon */
+    .about h1 {
+      font-size: 4rem;
+      margin-bottom: 10px;
+      color: green;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .about h1 .fa-user-coder {
+      animation: bounce 1.5s infinite;
+      color: #10ffb9;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .location {
+      font-size: 2rem;
+      color: #10ffb9;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .about p { margin-bottom: 20px; }
+
+    .contacts {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+    .contacts a {
+      font-size: 2.2rem;
+      text-decoration: none;
+      color: #fff;
+      background: rgba(0,0,0,0.4);
+      padding: 12px 25px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.3s ease;
+    }
+    .contacts a:hover {
+      background: #10ffb9;
+      color: #111;
+      transform: scale(1.15);
+      box-shadow: 0 0 20px rgba(255,255,255,0.9);
+    }
+
+    /* Chatbot Section */
+    .chatbot, .notifications {
+      width: 100%;
+      max-width: 900px;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      border-radius: 25px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      color: #fff;
+      margin-top: 30px;
+    }
+
+    .chatbot h2, .notifications h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 3rem;
+    }
+
+    .chat-window {
+      height: 300px;
+      overflow-y: auto;
+      border: 2px solid rgba(255,255,255,0.4);
+      padding: 15px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .chat-window .message { padding: 10px 15px; border-radius: 15px; max-width: 70%; }
+    .chat-window .user { background: #10ffb9; color: #111; align-self: flex-end; }
+    .chat-window .friend { background: rgba(255,255,255,0.4); align-self: flex-start; color: #111; }
+
+    .chat-input { display: flex; gap: 10px; }
+    .chat-input input {
+      flex: 1;
+      padding: 12px 15px;
+      border-radius: 15px;
+      border: none;
+      font-size: 1.5rem;
+    }
+    .chat-input button {
+      padding: 12px 20px;
+      border-radius: 15px;
+      border: none;
+      background: green;
+      color: #fff;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .chat-input button:hover { background: #32ff7e; }
+
+    .notification-item {
+      padding: 15px 20px;
+      background: rgba(255,255,255,0.4);
+      margin-bottom: 10px;
+      border-radius: 15px;
+      font-size: 1.8rem;
+    }
+
+    @media (max-width: 900px) {
+      .profile-section { flex-direction: column; text-align: center; }
+      .profile-img img { width: 250px; height: 250px; }
+      .about { font-size: 1.8rem; }
+      .about h1 { font-size: 3rem; }
+      .location { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Profile Section -->
+    <div class="profile-section">
+      <div class="profile-img"><img src="peter.jpg" alt="Kiiza Peter"></div>
+      <div class="about">
+        <h1><i class="fas fa-user-coder"></i> Kiiza Peter</h1>
+        <div class="location">📍 Soroti City, Arapai</div>
+        <p>Hi, I'm <b>Kiiza Peter</b>, a website developer based in Uganda.</p>
+        <p>I build clean, responsive, and user-friendly websites.</p>
+        <p>My expertise spans both front-end and back-end development.</p>
+        <p>I turn ideas into sleek portfolios, e-commerce sites, and web apps.</p>
+        <p>I value clean code, creativity, and continuous learning.</p>
+        <p>I stay curious and keep up with the latest tech trends.</p>
+        <p>Outside coding, I mentor developers and work on new projects.</p>
+
+        <div class="contacts">
+          <a href="https://wa.me/256776539712" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+          <a href="https://facebook.com/kiiza.peter" target="_blank"><i class="fab fa-facebook"></i> Facebook</a>
+          <a href="mailto:kiizapeter256@gmail.com" target="_blank"><i class="fas fa-envelope"></i> Email 1</a>
+          <a href="mailto:2401600393@sun.ac.ug" target="_blank"><i class="fas fa-envelope-open"></i> Email 2</a>
+          <a href="https://instagram.com/kiizapeter256" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+          <a href="https://twitter.com/kiizapeter256" target="_blank"><i class="fab fa-twitter"></i> Twitter</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chatbot Section -->
+    <div class="chatbot">
+      <h2>💬 Chat with Friends</h2>
+      <div class="chat-window" id="chatWindow"></div>
+      <div class="chat-input">
+        <input type="text" id="chatInput" placeholder="Type a message...">
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+
+    <!-- Notifications Section -->
+    <div class="notifications">
+      <h2>🔔 Notifications</h2>
+      <div id="notificationList">
+        <div class="notification-item">Welcome to your portfolio!</div>
+        <div class="notification-item">You have 2 new friend requests.</div>
+        <div class="notification-item">New message from John Doe.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const chatWindow = document.getElementById('chatWindow');
+    const chatInput = document.getElementById('chatInput');
+
+    function sendMessage() {
+      if (chatInput.value.trim() === '') return;
+
+      const userMsg = document.createElement('div');
+      userMsg.classList.add('message', 'user');
+      userMsg.textContent = chatInput.value;
+      chatWindow.appendChild(userMsg);
+      chatInput.value = '';
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+
+      setTimeout(() => {
+        const friendMsg = document.createElement('div');
+        friendMsg.classList.add('message', 'friend');
+        friendMsg.textContent = "Friend: Got your message!";
+        chatWindow.appendChild(friendMsg);
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+
+        const notifList = document.getElementById('notificationList');
+        const newNotif = document.createElement('div');
+        newNotif.classList.add('notification-item');
+        newNotif.textContent = "New reply received!";
+        notifList.prepend(newNotif);
+      }, 1200);
+    }
+  </script>
+</body>
+</html>
